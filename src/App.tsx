@@ -1,14 +1,10 @@
-import './App.css'
-import { Button } from './components/ui/button'
+import { Outlet } from 'react-router';
+import './App.css';
 
 function App() {
   return (
-    <>
-      <div className="flex min-h-svh flex-col items-center justify-center">
-        <Button>Click me</Button>
-      </div>
-    </>
-  )
+    <Outlet />
+  );
 }
 
-export default App
+export default App;
