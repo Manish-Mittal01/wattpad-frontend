@@ -1,9 +1,13 @@
 import { Outlet } from 'react-router';
 import './App.css';
+import { Toaster } from './components/ui/sonner';
 
 function App() {
   return (
-    <Outlet />
+    <>
+      <Outlet />
+      <Toaster theme="light" richColors position="top-right" closeButton={true} visibleToasts={1} />
+    </>
   );
 }
 
