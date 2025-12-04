@@ -15,7 +15,7 @@ const Trending = () => {
 
     return (
         <section className="py-12 bg-white">
-            <div className="container mx-auto px-6">
+            <div className="w-full px-6">
                 <div className="flex items-center justify-between mb-6">
                     <h2 className="text-2xl font-bold text-gray-900">Trending now</h2>
                     <a href="#" className="text-sm font-bold text-gray-500 hover:text-black flex items-center">

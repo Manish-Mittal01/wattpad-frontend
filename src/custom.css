@@ -1,0 +1,8 @@
+.heroSection {
+    background-color: "#fcecd9";
+    background-image: url("./assets/heroBg.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: bottom;
+    overflow-x: hidden;
+}

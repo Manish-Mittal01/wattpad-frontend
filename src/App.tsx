@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
-import './App.css';
+import './common.css';
+import './custom.css';
 import { Toaster } from './components/ui/sonner';
 
 function App() {

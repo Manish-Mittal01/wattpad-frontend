@@ -19,7 +19,7 @@ const Fanfiction = () => {
                 {/* Add some subtle shapes if needed */}
             </div>
 
-            <div className="container mx-auto px-6 relative z-10">
+            <div className="w-full px-6 relative z-10">
                 <div className="flex items-center justify-center mb-10">
                     <h2 className="text-2xl font-bold text-gray-900">Must-read Fanfiction</h2>
                 </div>
