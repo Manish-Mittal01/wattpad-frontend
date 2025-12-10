@@ -1,48 +1,75 @@
-import React from 'react';
-import BookCard from './BookCard';
-import { ChevronRight } from 'lucide-react';
+import {
+   Carousel,
+   CarouselContent,
+   CarouselItem,
+   CarouselNext,
+   CarouselPrevious,
+} from "@/components/ui/carousel";
+import { ChevronRight } from "lucide-react";
+import fanFictionBg from '../assets/fanFictionCover.svg';
 
 const Fanfiction = () => {
-    const books = [
-        { title: "Code Blue", author: "Author 1", color: "bg-blue-400" },
-        { title: "Flicker", author: "Author 2", color: "bg-orange-200" },
-        { title: "Havoc", author: "Author 3", color: "bg-red-400" },
-        { title: "Run", author: "Author 4", color: "bg-gray-300" },
-        { title: "Zelda", author: "Author 5", color: "bg-yellow-400" },
-        { title: "Dust", author: "Author 6", color: "bg-black text-white" },
-    ];
+   const books = [
+      { title: "Code Blue", author: "Author 1", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+      { title: "The Tinker", author: "Author 2", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+      { title: "Havoc", author: "Author 3", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+      { title: "Time", author: "Author 4", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+      { title: "Zelda", author: "Author 5", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+      { title: "Dust", author: "Author 6", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+      { title: "Code Blue", author: "Author 1", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+      { title: "The Tinker", author: "Author 2", image: "https://marketplace.canva.com/EAFPHUaBrFc/1/0/1003w/canva-black-and-white-modern-alone-story-book-cover-QHBKwQnsgzs.jpg" },
+   ];
 
-    return (
-        <section className="py-16 bg-[#C2D1FF] relative overflow-hidden">
-            {/* Background decorations - simplified */}
-            <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-                {/* Add some subtle shapes if needed */}
-            </div>
+   return (
+      <section className="fanFictionSection">
+         {/* Background Image */}
+         <div className="relative max-w-[1560px] mx-auto flex justify-center items-center">
+            <img
+               src={fanFictionBg}
+               alt="Background"
+               className="fanFictionCoverImg object-contain"
+            />
 
-            <div className="w-full px-6 relative z-10">
-                <div className="flex items-center justify-center mb-10">
-                    <h2 className="text-2xl font-bold text-gray-900">Must-read Fanfiction</h2>
-                </div>
+            <div className="absolute inset-y-[90px]">
+               <div className="flex items-center justify-center mb-[11rem]">
+                  <h3 className="text-5xl font-bold">Must-read Fanfiction</h3>
+               </div>
 
-                <div className="flex justify-center gap-6 flex-wrap md:flex-nowrap overflow-x-auto pb-4 scrollbar-hide">
-                    {books.map((book, index) => (
-                        <BookCard
-                            key={index}
-                            title={book.title}
-                            author={book.author}
-                            coverColor={book.color}
-                            className="w-36 md:w-44"
-                        />
-                    ))}
-                    <div className="flex-shrink-0 w-12 flex items-center justify-center">
-                        <button className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-50">
-                            <ChevronRight className="w-5 h-5 text-gray-600" />
+               <Carousel
+                  opts={{
+                     align: "start",
+                     loop: true,
+                  }}
+                  className="w-full max-w-[1320px] mx-auto"
+               >
+                  <CarouselContent className="-ml-4">
+                     {books.map((book, index) => (
+                        <CarouselItem key={index} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/7">
+                           <div className="group relative aspect-2/3 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1">
+                              <img
+                                 src={book.image}
+                                 alt={book.title}
+                                 className="w-full h-full object-cover"
+                              />
+                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
+                              {/* Title overlay on hover could be added here */}
+                           </div>
+                        </CarouselItem>
+                     ))}
+                     <CarouselItem className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 flex items-center justify-center">
+                        <button className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-50 transition-colors">
+                           <ChevronRight className="w-6 h-6 text-gray-800" />
                         </button>
-                    </div>
-                </div>
+                     </CarouselItem>
+                  </CarouselContent>
+                  <CarouselPrevious className="hidden md:flex -left-12 border-none bg-white shadow-lg hover:bg-gray-50 text-gray-800" />
+                  <CarouselNext className="hidden md:flex -right-12 border-none bg-white shadow-lg hover:bg-gray-50 text-gray-800" />
+               </Carousel>
             </div>
-        </section>
-    );
+         </div>
+
+      </section>
+   );
 };
 
 export default Fanfiction;

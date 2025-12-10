@@ -1,8 +1,33 @@
 .heroSection {
-    background-color: #fcecd9;
-    background-image: url("./assets/heroBg.svg");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: bottom;
-    overflow-x: hidden;
+   background-color: #fcecd9;
+   background-image: url("./assets/heroBg.svg");
+   background-repeat: no-repeat;
+   background-size: contain;
+   background-position: bottom;
+   overflow-x: hidden;
+}
+
+.fanFictionSection {
+   background-color: #f6f6f6;
+   background-image: url("./assets/fanFictionBg.svg");
+   background-repeat: no-repeat;
+   background-position: right bottom;
+   overflow-x: hidden;
+}
+
+.fanFictionCoverImg {
+   inline-size: 100%;
+   object-fit: contain;
+   border-radius: 12px;
+   background-color: #b9c8f5;
+   display: block;
+}
+
+.genereSection {
+   background-color: #f6f6f6;
+   background-image: url("./assets/allGeneresBg1.svg"), url("./assets/allGeneresBg2.svg");
+   background-repeat: no-repeat;
+   background-size: 50% auto, 100% auto;
+   background-position: top right, bottom left;
+   overflow-x: hidden;
 }

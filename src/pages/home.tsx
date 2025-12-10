@@ -1,13 +1,13 @@
 import Hero from '@/components/Hero';
-import Trending from '@/components/Trending';
 import Fanfiction from '@/components/Fanfiction';
+import Genres from '@/components/Genres';
 
 function Home() {
     return (
         <>
             <Hero />
-            <Trending />
             <Fanfiction />
+            <Genres />
         </>
     );
 }
